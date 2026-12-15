@@ -31,7 +31,7 @@ with sync_playwright() as pl:
     page.set_content(HTML,wait_until='domcontentloaded')
     assert page.locator('h1').first.inner_text()=='Overview'
     assert page.locator('.automation-strip').count()==1
-    page.locator('button[data-nav="control"]').click()
+    page.locator('#nav button[data-nav="control"]').click()
     assert page.locator('h1').first.inner_text()=='Control Center'
     assert page.locator('.control-role').count()==5
     assert page.locator('#nav [aria-current="page"]').get_attribute('data-nav')=='control'
@@ -42,7 +42,7 @@ with sync_playwright() as pl:
     assert result=={'good':True,'manual':False,'old':False,'wrongHost':False,'missing':False},result
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
-    page.locator('button[data-nav="control"]').click()
+    page.locator('#nav button[data-nav="control"]').click()
     captures=ROOT/'artifacts'/'ui';captures.mkdir(parents=True,exist_ok=True)
     page.screenshot(path=str(captures/'control-mobile.png'))
     page.set_viewport_size({'width':1440,'height':960})
