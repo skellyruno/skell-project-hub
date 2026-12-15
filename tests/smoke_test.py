@@ -50,6 +50,38 @@ with sync_playwright() as pl:
       return {ok,rejected};
     }''')
     assert result['ok']['run']==123 and result['ok']['artifact']==456 and result['ok']['free'] is True and result['rejected']
+    # Exercise the actual modal, bridge handoff and persisted unsigned receipt
+    # with a synthetic native response. No signer or package is contacted.
+    page.evaluate('''() => {
+      window.__reviewOriginal=JSON.parse(JSON.stringify(data.projects[0]));
+      const p=data.projects[0],sha='a'.repeat(40),now=Date.now();
+      p.repoUrl='https://github.com/skellyruno/test';p.lastCommit=sha;
+      p.ci={source:'github',status:'passed',runSha:sha,checkedAt:new Date(now).toISOString(),runUrl:'https://github.com/skellyruno/test/actions/runs/123'};
+      p.validation={status:'passed',details:'Host tested '+sha};
+      p.checklists=Object.fromEntries(CATEGORIES.map(c=>[c,[{done:true,evidence:'recorded QA'}]]));
+      p.checklists['Release readiness'].push({label:'Publish signed-off release and assets',done:false,evidence:''});
+      window.pywebview={api:{release_review:async(meta)=>{window.__reviewRequest=meta;const digest='c'.repeat(64);return {ok:true,status:'unsigned_review_only',digest,filename:'skell-release-review-'+digest+'.json'}}}};
+      render();
+    }''')
+    page.locator('[data-action=release-review]').first.click()
+    page.locator('[name=product]').fill('b'*32)
+    page.locator('[name=version]').fill('1.2.3')
+    page.locator('[name=artifact]').fill('456')
+    page.locator('[name=key_id]').fill('7')
+    page.locator('[name=object_id]').fill('fixture')
+    captures=ROOT/'artifacts'/'ui';captures.mkdir(parents=True,exist_ok=True)
+    page.screenshot(path=str(captures/'commercial-review-form.png'))
+    page.locator('form[data-form=release-review] [type=submit]').click()
+    page.locator('.control-review-receipt').first.wait_for()
+    assert page.evaluate('window.__reviewRequest.artifact')==456
+    assert page.evaluate('data.projects[0].releaseReview.status')=='unsigned_review_only'
+    page.locator('.control-review-receipt').first.scroll_into_view_if_needed()
+    page.screenshot(path=str(captures/'commercial-review-receipt.png'))
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+    page.locator('.control-review-receipt').first.scroll_into_view_if_needed()
+    page.screenshot(path=str(captures/'commercial-review-mobile.png'))
+    page.evaluate('''() => {data.projects[0]=window.__reviewOriginal;delete window.pywebview;persist();render()}''')
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     page.locator('#nav button[data-nav="control"]').click()

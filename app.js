@@ -95,15 +95,15 @@ function stat(label,count,foot,mark,cls=''){return `<div class="panel stat"><div
 // Read-only operations view. Recorded evidence is not permission to publish.
 function controlEvidence(p,now=Date.now()){
   const c=p.ci||{}, head=p.lastCommit||'', time=Date.parse(c.checkedAt||'');
-  const full=/^[a-f0-9]{40}$/i.test(head);
+  const full=/^[a-f0-9]{40}$/.test(head)&&/[1-9a-f]/.test(head);
   const current=full&&c.source==='github'&&c.status==='passed'&&c.runSha===head&&Number.isFinite(time)&&time<=now;
   const fresh=current&&now-time<=24*60*60*1000;
-  const groups=CATEGORIES.map(cat=>Array.isArray(p.checklists?.[cat])?p.checklists[cat]:[]);
+  const groups=CATEGORIES.map(cat=>Array.isArray(p.checklists?.[cat])?p.checklists[cat].filter(t=>!(cat==='Release readiness'&&t?.label==='Publish signed-off release and assets')):[]);
   const checklist=groups.every(items=>items.length>0&&items.every(t=>t?.done===true&&typeof t.evidence==='string'&&t.evidence.trim().length>0));
-  const host=p.validation?.status==='passed'&&full&&typeof p.validation.details==='string'&&p.validation.details.toLowerCase().includes(head.toLowerCase());
+  const host=p.validation?.status==='passed'&&full&&typeof p.validation.details==='string'&&new RegExp('(?:^|[^a-f0-9])'+head+'(?:$|[^a-f0-9])','i').test(p.validation.details);
   const blockers=[];
   if(!fresh)blockers.push(current?'Refresh CI evidence (older than 24h)':'Verify full commit and matching CI');
-  if(!checklist)blockers.push('Complete all five checklist groups with evidence');
+  if(!checklist)blockers.push('Complete all five pre-release checklist groups with evidence');
   if(!host)blockers.push('Record real-world validation tied to exact commit');
   return {current,fresh,checklist,host,blockers,candidate:blockers.length===0};
 }
@@ -135,9 +135,21 @@ async function submitReleaseReview(form,v){
     button.disabled=true;button.textContent='Checking package…';
     const result=await window.pywebview.api.release_review(metadata);
     if(!result?.ok)throw Error(result?.error||'Review export failed');
-    closeModal();toast('Unsigned review saved: '+result.filename);
+    if(result.status!=='unsigned_review_only'||!/^[a-f0-9]{64}$/.test(result.digest)||result.filename!=='skell-release-review-'+result.digest+'.json')throw Error('Invalid native review receipt');
+    if(pById(p.id)===p&&p.lastCommit===metadata.commit&&p.repoUrl&&repoParts(p.repoUrl)?.owner+'/'+repoParts(p.repoUrl)?.repo===metadata.repository){
+      p.releaseReview={status:'unsigned_review_only',digest:result.digest,filename:result.filename,commit:metadata.commit,run:metadata.run,artifact:metadata.artifact,version:metadata.version,repository:metadata.repository,recordedAt:new Date().toISOString()};
+      logChange(p.id,'Release review','Unsigned review exported for '+metadata.version+' · '+metadata.commit+' · SHA-256 '+result.digest);
+      persist();
+    }
+    closeModal();render(true);toast('Unsigned review saved in selected folder. Independent approval still required.');
   }catch(err){toast(err.message||'Release review failed')}
   finally{button.disabled=false;button.textContent='Verify and export review'}
+}
+function reviewReceipt(p){
+ const r=p.releaseReview;
+ if(!r||r.status!=='unsigned_review_only'||!/^[a-f0-9]{64}$/.test(r.digest||'')||r.filename!=='skell-release-review-'+r.digest+'.json')return '';
+ const rp=repoParts(p.repoUrl), current=!!rp&&r.repository===rp.owner+'/'+rp.repo&&r.commit===p.lastCommit&&controlEvidence(p).candidate&&String(p.ci?.runUrl||'').replace(/\/$/,'').endsWith('/actions/runs/'+r.run);
+ return '<p class="control-review-receipt"><strong>'+ (current?'Unsigned review exported':'Previous review — refresh required')+'</strong><br>Version '+e(r.version||'unknown')+' · '+e(r.digest.slice(0,12))+'…<br>Independent verification and owner approval outstanding.</p>';
 }
 function renderControl(){
   const rows=data.projects.map(p=>({p,g:controlEvidence(p)}));
@@ -155,8 +167,8 @@ function renderControl(){
   return pageHeader('Operations / internal','Control Center','Review release candidates, evidence gaps and ecosystem responsibilities. This is a local operations workspace, not a live production console.',
       '<button class="btn btn-quiet" data-action="refresh-focus">Refresh priority CI</button><button class="btn btn-primary" data-nav="workboard">Open workboard</button>')+
     '<div class="stats-grid control-stats">'+stat('Tracked products',rows.length,'Current local workspace','▦')+stat('Fresh matching CI',matching,'Full SHA · observed within 24h','✓')+stat('Commit-linked host QA',host,'Explicit manual evidence','◇')+stat('Review candidates',candidates,'Never automatic publication','!')+'</div>'+
-    '<section class="panel panel-pad control-section"><h2 class="panel-title">Release triage</h2><p class="micro">A candidate requires fresh, matching GitHub evidence; all five checklist groups with recorded evidence; and a host-test note containing the exact full commit. These are local records, not independently authenticated release attestations.</p>'+
-    '<div class="instruction">Commercial authorization: export a hash-bound unsigned review from a qualified project. Independent build verification and owner signing remain outside this app.</div><div class="control-queue">'+(ordered.length?ordered.map(({p,g})=>'<article class="control-project"><div><h3>'+e(p.title)+'</h3><span class="micro">'+e(p.priority)+' · '+e(p.kind)+'</span></div><div class="control-gates"><span class="small-tag '+(g.fresh?'ok':'warn')+'">CI '+(g.fresh?'current':'needs review')+'</span><span class="small-tag '+(g.checklist?'ok':'warn')+'">Checklist '+(g.checklist?'recorded':'incomplete')+'</span><span class="small-tag '+(g.host?'ok':'warn')+'">Host '+(g.host?'recorded':'unverified')+'</span></div><p>'+e(g.candidate?'Recorded gates complete — independent release approval required.':g.blockers.join(' · '))+'</p><button class="btn btn-sm btn-quiet" data-project="'+e(p.id)+'">Review project</button>'+(g.candidate?'<button class="btn btn-sm btn-primary" data-action="release-review" data-pid="'+e(p.id)+'">Prepare release review</button>':'')+'</article>').join(''):'<p class="micro">No projects in this workspace.</p>')+'</div></section>'+
+    '<section class="panel panel-pad control-section"><h2 class="panel-title">Release triage</h2><p class="micro">A candidate requires fresh, matching GitHub evidence; all five pre-release checklist groups with recorded evidence (publication itself is not a prerequisite); and a host-test note containing the exact full commit. These are local records, not independently authenticated release attestations.</p>'+
+    '<div class="instruction">Commercial authorization: export a hash-bound unsigned review from a qualified project. Independent build verification and owner signing remain outside this app.</div><div class="control-queue">'+(ordered.length?ordered.map(({p,g})=>'<article class="control-project"><div><h3>'+e(p.title)+'</h3><span class="micro">'+e(p.priority)+' · '+e(p.kind)+'</span></div><div class="control-gates"><span class="small-tag '+(g.fresh?'ok':'warn')+'">CI '+(g.fresh?'current':'needs review')+'</span><span class="small-tag '+(g.checklist?'ok':'warn')+'">Checklist '+(g.checklist?'recorded':'incomplete')+'</span><span class="small-tag '+(g.host?'ok':'warn')+'">Host '+(g.host?'recorded':'unverified')+'</span></div><p>'+e(g.candidate?'Recorded gates complete — independent release approval required.':g.blockers.join(' · '))+'</p>'+reviewReceipt(p)+'<button class="btn btn-sm btn-quiet" data-project="'+e(p.id)+'">Review project</button>'+(g.candidate?'<button class="btn btn-sm btn-primary" data-action="release-review" data-pid="'+e(p.id)+'">Prepare release review</button>':'')+'</article>').join(''):'<p class="micro">No projects in this workspace.</p>')+'</div></section>'+
     '<section class="panel panel-pad control-section"><h2 class="panel-title">Ecosystem responsibilities</h2><div class="control-roles">'+roles.map(([name,role,desc,target,action])=>'<article class="control-role"><span class="eyebrow">'+e(role)+'</span><h3>'+e(name)+'</h3><p>'+e(desc)+'</p><button class="btn btn-sm btn-quiet" data-nav="'+e(target)+'">'+e(action)+'</button></article>').join('')+'</div></section>'+
     '<div class="instruction">No customer records, payment keys, signing keys, deployment tokens or privileged production operations are stored or exposed here. Build and installation remain explicitly initiated in Developer Center.</div>';
 }

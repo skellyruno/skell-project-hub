@@ -22,3 +22,5 @@ product mapping, provenance, package contents and run/check identities, then
 construct the existing SkellCore Candidate and sign with an independent key.
 Owner approval and restricted publisher vault stay outside Project Hub.
 No release, grant, customer data or live provider action is exposed.
+
+An unsigned review receipt is recorded in the local workspace after native export. It contains the digest, version, run/artifact and commit, not signatures or paths. Changing recorded source/CI invalidates its current status. The historical receipt remains evidence of export only. The inherited final 'Publish signed-off release and assets' task remains in its checklist but is excluded from the pre-publication gate to avoid a circular dependency. No task is automatically marked done.
