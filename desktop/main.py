@@ -20,6 +20,7 @@ try:
     from .builder import BuildManager
     from .launcher import register, registration_state, valid_launch_url
     from .performance import measure
+    from .release_review import export_review,validate
 except ImportError:
     from storage import WorkspaceStore, storage_root
     from world import discover
@@ -27,6 +28,7 @@ except ImportError:
     from builder import BuildManager
     from launcher import register, registration_state, valid_launch_url
     from performance import measure
+    from release_review import export_review,validate
 
 APP_VERSION = "2.3.0"
 APP_ID = "uno.skellyr.projecthub"
@@ -53,6 +55,18 @@ class Bridge:
     def close(self):
         if self._builder is not None:
             self._builder.shutdown()
+
+    def release_review(self, metadata: dict) -> dict:
+        # Native selection only, never read a JavaScript-provided file path.
+        try:
+            validate(metadata)
+            import webview
+            selection = webview.windows[0].create_file_dialog(webview.FOLDER_DIALOG)
+            if not selection:
+                return {"ok": False, "error": "Review folder selection cancelled"}
+            return export_review(metadata, Path(selection[0]))
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)[:240]}
 
     def builder_status(self) -> dict:
         return self.builder.status()

@@ -1,0 +1,24 @@
+# Commercial release review — Project Hub
+
+The Control Center now preserves full GitHub SHAs, requires fresh exact-commit
+CI and host evidence, and exposes **Prepare release review** only for a locally
+recorded candidate. The native bridge accepts no file path from the webview.
+Select a directory containing package.zip plus build.json, native.json,
+security.json, host.json, artifact.json and licenses.json. The native
+reviewer checks a fixed GitHub API host, exact repository/run/SHA, successful
+completion within 24 hours, exact nonexpired artifact/run association and
+SHA-256/size of the selected package. Each evidence file is bounded and hashed.
+The export contains hashes and release metadata only, never evidence contents,
+absolute paths, credentials or signing keys. File name is content-addressed;
+existing files are not overwritten. Evidence files are not interpreted as
+proof that tests passed; this unsigned packet is input to the independent
+reviewer, not the SkellCore authorization itself.
+
+The current lane supports Windows x64 VST3 and the exact GitHub artifact ZIP
+bytes only. A nested package with a different digest is refused. Private
+repositories or missing artifact digest fail closed (no GitHub credentials
+configured in Project Hub). The independent verifier must revalidate evidence,
+product mapping, provenance, package contents and run/check identities, then
+construct the existing SkellCore Candidate and sign with an independent key.
+Owner approval and restricted publisher vault stay outside Project Hub.
+No release, grant, customer data or live provider action is exposed.

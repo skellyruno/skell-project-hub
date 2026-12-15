@@ -40,6 +40,16 @@ with sync_playwright() as pl:
     # Synthetic evidence exercises every strict gate, without altering the saved workspace.
     result=page.evaluate('''() => {const sha='a'.repeat(40),now=Date.now();const p={lastCommit:sha,ci:{source:'github',status:'passed',runSha:sha,checkedAt:new Date(now).toISOString()},validation:{status:'passed',details:'Tested '+sha},checklists:Object.fromEntries(CATEGORIES.map(c=>[c,[{done:true,evidence:'recorded QA'}]]))};const good=controlEvidence(p,now).candidate;p.ci.source='manual';const manual=controlEvidence(p,now).candidate;p.ci.source='github';p.ci.checkedAt=new Date(now-86400001).toISOString();const old=controlEvidence(p,now).candidate;p.ci.checkedAt=new Date(now).toISOString();p.validation.details='No commit';const wrongHost=controlEvidence(p,now).candidate;p.validation.details=sha;p.checklists[CATEGORIES[0]]=[];const missing=controlEvidence(p,now).candidate;return {good,manual,old,wrongHost,missing};}''')
     assert result=={'good':True,'manual':False,'old':False,'wrongHost':False,'missing':False},result
+    result=page.evaluate('''() => {
+      const sha='a'.repeat(40), now=Date.now();
+      const p={repoUrl:'https://github.com/skellyruno/test',lastCommit:sha,ci:{source:'github',status:'passed',runSha:sha,checkedAt:new Date(now).toISOString(),runUrl:'https://github.com/skellyruno/test/actions/runs/123'},validation:{status:'passed',details:sha},checklists:Object.fromEntries(CATEGORIES.map(c=>[c,[{done:true,evidence:'recorded QA'}]]))};
+      const v={product:'b'.repeat(32),version:'1.2.3',artifact:'456',key_id:'7',object_id:'fixture',tier:'Free'};
+      const ok=reviewMetadata(p,v);
+      p.ci.runUrl='https://github.com/other/test/actions/runs/123';
+      let rejected=false;try{reviewMetadata(p,v)}catch{rejected=true}
+      return {ok,rejected};
+    }''')
+    assert result['ok']['run']==123 and result['ok']['artifact']==456 and result['ok']['free'] is True and result['rejected']
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     page.locator('#nav button[data-nav="control"]').click()
@@ -76,6 +86,8 @@ with sync_playwright() as pl:
     assert page.evaluate('data.projects[0].task')=='CUSTOM MANUAL PLAN KEEP THIS'
     assert page.evaluate('data.projects[0].ci.source')=='github'
     assert page.evaluate('data.projects[0].ci.status')=='passed'
+    assert page.evaluate('data.projects[0].lastCommit')=='a'*40
+    assert page.evaluate('data.projects[0].ci.runSha')=='a'*40
     initial_history=page.evaluate('data.projects[0].buildHistory.length')
     result2=page.evaluate('''async () => await runRefresh({scope:'priority'})''')
     assert result2['changed']==0, result2
