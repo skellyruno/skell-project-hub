@@ -29,6 +29,9 @@ with sync_playwright() as pl:
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.evaluate(INIT)
     page.set_content(HTML,wait_until='domcontentloaded')
+    # Keep the production auto-refresh enabled but postpone the next timer.
+    # Explicit refresh behavior is exercised below without a competing repaint.
+    page.evaluate('automationConfig().lastAttemptAt=new Date().toISOString();scheduleAutoSync()')
     assert page.locator('h1').first.inner_text()=='Overview'
     assert page.locator('.automation-strip').count()==1
     page.locator('#nav button[data-nav="control"]').click()
