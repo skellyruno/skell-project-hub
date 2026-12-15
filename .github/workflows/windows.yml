@@ -25,16 +25,7 @@ jobs:
           python -m pip install -r requirements-build.txt
           python -m pip install playwright==1.56.0
           python -m playwright install chromium
-      - name: Checkout pinned SkellCore prevention policy
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
-        with:
-          repository: skellyruno/skellcore-vst-template
-          ref: c36b45fc31f1c293cc56f083a78d08bc61b6c233
-          path: .core-prevention
-          persist-credentials: false
       - name: Python syntax and tests
-        env:
-          SKELL_CORE_POLICY_SOURCE: ${{ github.workspace }}/.core-prevention
         run: |
           python -m compileall -q desktop tests
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

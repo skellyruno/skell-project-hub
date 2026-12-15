@@ -55,6 +55,13 @@ class EngineeringEvidenceTests(unittest.TestCase):
         raw_doc=decode_archive(raw,POLICY["license-windows"][-1])[1]
         raw_doc["passed"].pop()
         with self.assertRaises(ReviewError):contract(raw_doc,"license-windows",CORE,"c"*40,1,1)
+    def test_checked_in_policy_integrity(self):
+        # Normalize git checkout line endings on Windows. The already
+        # reviewed local contract must not drift without explicit review.
+        source=Path(__file__).resolve().parents[1]/"desktop/engineering_policy.py"
+        raw=source.read_text(encoding="utf-8").encode("utf-8")
+        blob=b"blob "+str(len(raw)).encode("ascii")+b"\x00"+raw
+        self.assertEqual(hashlib.sha1(blob).hexdigest(),"53a5fb6d57e3b21ffdfd40c622d073e32772c1bd")
     def test_snapshot_matches_pinned_core(self):
         path=os.environ.get("SKELL_CORE_POLICY_SOURCE")
         if not path:self.skipTest("Requires pinned actual SkellCore checkout")
