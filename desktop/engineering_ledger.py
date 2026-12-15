@@ -137,6 +137,25 @@ class EngineeringLedger:
                 related.append({"id":other,"state":r["state"],"strategy":r["plan"]["strategy"],"seed":r["plan"]["seed"],"budget":r["plan"]["budget"],"verdict":r.get("comparison",{}).get("verdict","unmeasured")})
             return {**entry,"related":related}
 
+    def discovery_snapshot(self):
+        """Consistent, validated, minimized local observation snapshot.
+        No independent attestation and no exposure of raw measurements or prose.
+        """
+        with self._transaction() as db:
+            rows=db.execute("SELECT id FROM engineering_plans ORDER BY id LIMIT ?",(MAX_PLANS+1,)).fetchall()
+            require(len(rows)<=MAX_PLANS,"Ledger capacity exceeded")
+            out=[]
+            for (key,) in rows:
+                r=self._read(db,key)
+                if r["state"]!="completed":continue
+                p=r["plan"];c=r["comparison"]
+                out.append({"id":key,"strategy":p["strategy"],
+                            "context":{k:p[k] for k in ("baseline","environment","metric","unit","limit","budget")},
+                            "inputs":[x["input"] for x in p["cases"]],
+                            "reproduced":c["reproduced"],
+                            "supported":c["verdict"]=="candidate_supported"})
+            return out
+
 def check_regression(requirement,observations,environment):
     """Evaluate a new supplied run against the exact generated requirement.
     No implied independent testing; environment and input digests must match.
