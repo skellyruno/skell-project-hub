@@ -21,6 +21,7 @@ try:
     from .launcher import register, registration_state, valid_launch_url
     from .performance import measure
     from .release_review import export_review,validate
+    from .release_status import verify_status,configured_key
 except ImportError:
     from storage import WorkspaceStore, storage_root
     from world import discover
@@ -29,6 +30,7 @@ except ImportError:
     from launcher import register, registration_state, valid_launch_url
     from performance import measure
     from release_review import export_review,validate
+    from release_status import verify_status,configured_key
 
 APP_VERSION = "2.3.0"
 APP_ID = "uno.skellyr.projecthub"
@@ -67,6 +69,19 @@ class Bridge:
             return export_review(metadata, Path(selection[0]))
         except Exception as exc:
             return {"ok": False, "error": str(exc)[:240]}
+
+    def release_status_import(self, review_digest: str) -> dict:
+        try:
+            key=configured_key()
+            if not key:
+                return {"ok":False,"error":"Public status trust key is not provisioned"}
+            import webview
+            selection=webview.windows[0].create_file_dialog(webview.FOLDER_DIALOG)
+            if not selection:
+                return {"ok":False,"error":"Status import cancelled"}
+            return verify_status(Path(selection[0]),review_digest,key)
+        except Exception:
+            return {"ok":False,"error":"Status signature, identity, freshness or selected files could not be verified"}
 
     def builder_status(self) -> dict:
         return self.builder.status()
