@@ -1,0 +1,5153 @@
+{
+  "schema": "skell-evolutionary-discovery-r10",
+  "release_authorized": false,
+  "steps": 64,
+  "trainingTasks": 12,
+  "holdoutTasks": 48,
+  "candidates": 36,
+  "families": [
+    {
+      "family": 0,
+      "trainingTargets": [
+        1073,
+        493,
+        3015,
+        3565,
+        2276,
+        3806,
+        458,
+        825,
+        3432,
+        852,
+        3421,
+        588
+      ],
+      "holdoutTargets": [
+        3927,
+        227,
+        729,
+        1219,
+        1039,
+        3787,
+        2787,
+        2215,
+        3017,
+        3159,
+        970,
+        997,
+        2739,
+        3480,
+        3634,
+        832,
+        3620,
+        3301,
+        686,
+        2274,
+        605,
+        1839,
+        4092,
+        3915,
+        2486,
+        3893,
+        2671,
+        2855,
+        2834,
+        961,
+        2472,
+        1978,
+        1168,
+        2174,
+        1847,
+        3184,
+        610,
+        289,
+        3700,
+        869,
+        1551,
+        111,
+        76,
+        1300,
+        655,
+        1962,
+        2936,
+        2515
+      ],
+      "methods": {
+        "catalog": {
+          "solved": 43,
+          "error": 5,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1
+          ],
+          "trainingError": 0
+        },
+        "random": {
+          "solved": 43,
+          "error": 5,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1
+          ],
+          "trainingError": 0
+        },
+        "evolution": {
+          "solved": 43,
+          "error": 5,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1
+          ],
+          "trainingError": 0
+        },
+        "adaptive": {
+          "solved": 43,
+          "error": 5,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1
+          ],
+          "trainingError": 0
+        }
+      },
+      "mutationLearning": [
+        {
+          "attempts": 10,
+          "improved": 3
+        },
+        {
+          "attempts": 6,
+          "improved": 0
+        },
+        {
+          "attempts": 8,
+          "improved": 1
+        },
+        {
+          "attempts": 6,
+          "improved": 0
+        }
+      ],
+      "trainingTrace": {
+        "fixed": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 1,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 51,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 1,
+            "error": 21,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 117422,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 7,
+            "g": [
+              -2
+            ],
+            "solved": 1,
+            "error": 25,
+            "evaluations": 768,
+            "seed": 117422,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 8,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 2,
+            "error": 15,
+            "evaluations": 768,
+            "seed": 117422,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 9,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 51,
+            "evaluations": 768,
+            "seed": 117422,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 10,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 9,
+            "error": 3,
+            "evaluations": 768,
+            "seed": 117422,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 11,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 3,
+            "error": 13,
+            "evaluations": 768,
+            "seed": 117422,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 12,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 125613,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 13,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 125613,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 14,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 3,
+            "error": 16,
+            "evaluations": 768,
+            "seed": 125613,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 15,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 47,
+            "evaluations": 768,
+            "seed": 125613,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 16,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 10,
+            "error": 2,
+            "evaluations": 768,
+            "seed": 125613,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 2,
+            "error": 19,
+            "evaluations": 768,
+            "seed": 125613,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 18,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 133804,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 19,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 133804,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 20,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 14,
+            "evaluations": 768,
+            "seed": 133804,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 21,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 133804,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 22,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 10,
+            "error": 2,
+            "evaluations": 768,
+            "seed": 133804,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 23,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 3,
+            "error": 13,
+            "evaluations": 768,
+            "seed": 133804,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 24,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 141995,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 25,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 24,
+            "evaluations": 768,
+            "seed": 141995,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 26,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 3,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 141995,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 27,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 45,
+            "evaluations": 768,
+            "seed": 141995,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 28,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 9,
+            "error": 3,
+            "evaluations": 768,
+            "seed": 141995,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 29,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 2,
+            "error": 15,
+            "evaluations": 768,
+            "seed": 141995,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 30,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 150186,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 31,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 24,
+            "evaluations": 768,
+            "seed": 150186,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 32,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 2,
+            "error": 15,
+            "evaluations": 768,
+            "seed": 150186,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 33,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 47,
+            "evaluations": 768,
+            "seed": 150186,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 34,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 9,
+            "error": 3,
+            "evaluations": 768,
+            "seed": 150186,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 35,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 2,
+            "error": 24,
+            "evaluations": 768,
+            "seed": 150186,
+            "parent": null,
+            "mutation": null
+          }
+        ],
+        "random": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 1,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 51,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 1,
+            "error": 21,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1,
+              385,
+              488,
+              1933,
+              2084,
+              3648
+            ],
+            "solved": 3,
+            "error": 16,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 7,
+            "g": [
+              -1,
+              529,
+              1104,
+              1483,
+              1879,
+              2541,
+              2848
+            ],
+            "solved": 0,
+            "error": 25,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 8,
+            "g": [
+              -1,
+              1073,
+              2246
+            ],
+            "solved": 6,
+            "error": 8,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 9,
+            "g": [
+              -1,
+              766,
+              1010,
+              2928,
+              3600,
+              3807
+            ],
+            "solved": 3,
+            "error": 17,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 10,
+            "g": [
+              -1,
+              193,
+              416,
+              3237,
+              3256
+            ],
+            "solved": 2,
+            "error": 15,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 11,
+            "g": [
+              -1,
+              2267,
+              2864
+            ],
+            "solved": 9,
+            "error": 4,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 12,
+            "g": [
+              -1,
+              435,
+              1618,
+              2509,
+              2735,
+              3032
+            ],
+            "solved": 0,
+            "error": 21,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 13,
+            "g": [
+              -1,
+              3106,
+              3817
+            ],
+            "solved": 7,
+            "error": 8,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 14,
+            "g": [
+              -1,
+              670,
+              1747,
+              2246,
+              2838,
+              4084
+            ],
+            "solved": 4,
+            "error": 10,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 15,
+            "g": [
+              -1,
+              1645,
+              2868
+            ],
+            "solved": 10,
+            "error": 3,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 16,
+            "g": [
+              -1,
+              902,
+              1209,
+              1400,
+              2623,
+              3930,
+              4054,
+              4092
+            ],
+            "solved": 2,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              455,
+              457,
+              681,
+              2107,
+              2276,
+              3961
+            ],
+            "solved": 1,
+            "error": 24,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 18,
+            "g": [
+              -1,
+              1544,
+              2369,
+              2463,
+              2840,
+              4019
+            ],
+            "solved": 2,
+            "error": 18,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 19,
+            "g": [
+              -1,
+              817,
+              1614,
+              2712,
+              3144,
+              3704
+            ],
+            "solved": 3,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 20,
+            "g": [
+              -1,
+              640,
+              767,
+              1285,
+              1908
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 21,
+            "g": [
+              -1,
+              1316,
+              1728,
+              3086
+            ],
+            "solved": 3,
+            "error": 14,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 22,
+            "g": [
+              -1,
+              1196,
+              1458,
+              2452,
+              3458,
+              3838,
+              4056
+            ],
+            "solved": 1,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 23,
+            "g": [
+              -1,
+              1401,
+              3549
+            ],
+            "solved": 8,
+            "error": 4,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 24,
+            "g": [
+              -1,
+              153,
+              159,
+              1288,
+              2796,
+              3145,
+              3816
+            ],
+            "solved": 0,
+            "error": 25,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 25,
+            "g": [
+              -1,
+              813,
+              1228,
+              1340,
+              2495,
+              3201
+            ],
+            "solved": 2,
+            "error": 13,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 26,
+            "g": [
+              -1,
+              586,
+              1986,
+              3400
+            ],
+            "solved": 2,
+            "error": 15,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 27,
+            "g": [
+              -1,
+              3438,
+              3671,
+              3815
+            ],
+            "solved": 4,
+            "error": 9,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 28,
+            "g": [
+              -1,
+              2334,
+              2822
+            ],
+            "solved": 8,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 29,
+            "g": [
+              -1,
+              604,
+              2096,
+              4020
+            ],
+            "solved": 3,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 30,
+            "g": [
+              -1,
+              106,
+              2907,
+              3567,
+              3892
+            ],
+            "solved": 2,
+            "error": 14,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 31,
+            "g": [
+              -1,
+              176,
+              288,
+              2095,
+              2424
+            ],
+            "solved": 2,
+            "error": 16,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 32,
+            "g": [
+              -1,
+              873,
+              1348,
+              1801
+            ],
+            "solved": 2,
+            "error": 16,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 33,
+            "g": [
+              -1,
+              82,
+              1157,
+              1887,
+              1968,
+              2270
+            ],
+            "solved": 1,
+            "error": 18,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 34,
+            "g": [
+              -1,
+              2560
+            ],
+            "solved": 9,
+            "error": 3,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 35,
+            "g": [
+              -1,
+              1006,
+              1214,
+              3789
+            ],
+            "solved": 4,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          }
+        ],
+        "evolution": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 1,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 51,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 1,
+            "error": 21,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              193,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 19,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 5,
+            "mutation": 0
+          },
+          {
+            "id": 7,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              193,
+              768,
+              1104,
+              3072
+            ],
+            "solved": 1,
+            "error": 20,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 6,
+            "mutation": 1
+          },
+          {
+            "id": 8,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 2
+          },
+          {
+            "id": 9,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 12,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 2,
+            "mutation": 3
+          },
+          {
+            "id": 10,
+            "g": [
+              -1,
+              1
+            ],
+            "solved": 8,
+            "error": 4,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 4,
+            "mutation": 0
+          },
+          {
+            "id": 11,
+            "g": [
+              -1,
+              8
+            ],
+            "solved": 9,
+            "error": 3,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 8,
+            "mutation": 0
+          },
+          {
+            "id": 12,
+            "g": [
+              2
+            ],
+            "solved": 0,
+            "error": 60,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 0
+          },
+          {
+            "id": 13,
+            "g": [
+              -1,
+              8,
+              2896
+            ],
+            "solved": 8,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 11,
+            "mutation": 1
+          },
+          {
+            "id": 14,
+            "g": [
+              8,
+              2896
+            ],
+            "solved": 0,
+            "error": 52,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 13,
+            "mutation": 2
+          },
+          {
+            "id": 15,
+            "g": [
+              -1,
+              1
+            ],
+            "solved": 8,
+            "error": 4,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 3
+          },
+          {
+            "id": 16,
+            "g": [
+              8
+            ],
+            "solved": 0,
+            "error": 66,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 0
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              1,
+              2417
+            ],
+            "solved": 8,
+            "error": 6,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 15,
+            "mutation": 1
+          },
+          {
+            "id": 18,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 10,
+            "mutation": 2
+          },
+          {
+            "id": 19,
+            "g": [
+              8
+            ],
+            "solved": 0,
+            "error": 66,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 11,
+            "mutation": 2
+          },
+          {
+            "id": 20,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 3
+          },
+          {
+            "id": 21,
+            "g": [
+              8,
+              16
+            ],
+            "solved": 0,
+            "error": 58,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 11,
+            "mutation": 0
+          },
+          {
+            "id": 22,
+            "g": [
+              512
+            ],
+            "solved": 0,
+            "error": 60,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 20,
+            "mutation": 0
+          },
+          {
+            "id": 23,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 20,
+            "mutation": 2
+          },
+          {
+            "id": 24,
+            "g": [
+              -1,
+              2712
+            ],
+            "solved": 9,
+            "error": 3,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 1
+          },
+          {
+            "id": 25,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 18,
+            "mutation": 3
+          },
+          {
+            "id": 26,
+            "g": [
+              128
+            ],
+            "solved": 0,
+            "error": 62,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 20,
+            "mutation": 0
+          },
+          {
+            "id": 27,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 20,
+            "mutation": 2
+          },
+          {
+            "id": 28,
+            "g": [
+              -1,
+              4056
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 20,
+            "mutation": 1
+          },
+          {
+            "id": 29,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 20,
+            "mutation": 3
+          },
+          {
+            "id": 30,
+            "g": [
+              4
+            ],
+            "solved": 0,
+            "error": 61,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 25,
+            "mutation": 0
+          },
+          {
+            "id": 31,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 2
+          },
+          {
+            "id": 32,
+            "g": [
+              2048
+            ],
+            "solved": 0,
+            "error": 62,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 18,
+            "mutation": 0
+          },
+          {
+            "id": 33,
+            "g": [
+              -1,
+              3201
+            ],
+            "solved": 8,
+            "error": 4,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 18,
+            "mutation": 1
+          },
+          {
+            "id": 34,
+            "g": [
+              -1
+            ],
+            "solved": 12,
+            "error": 0,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 20,
+            "mutation": 3
+          },
+          {
+            "id": 35,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 7,
+            "error": 5,
+            "evaluations": 768,
+            "seed": 109231,
+            "parent": 0,
+            "mutation": 2
+          }
+        ]
+      }
+    },
+    {
+      "family": 1,
+      "trainingTargets": [
+        2649,
+        3253,
+        3988,
+        2105,
+        1252,
+        500,
+        1975,
+        3323,
+        1113,
+        1426,
+        918,
+        2328
+      ],
+      "holdoutTargets": [
+        272,
+        2838,
+        3668,
+        1979,
+        1814,
+        3563,
+        2756,
+        2455,
+        3113,
+        2338,
+        3739,
+        1967,
+        2843,
+        2839,
+        367,
+        3520,
+        542,
+        2492,
+        2807,
+        1712,
+        2727,
+        1822,
+        967,
+        604,
+        856,
+        2938,
+        964,
+        3080,
+        2176,
+        2434,
+        3386,
+        1688,
+        1353,
+        3161,
+        3678,
+        643,
+        1841,
+        3655,
+        2596,
+        248,
+        677,
+        3063,
+        560,
+        2833,
+        1229,
+        1489,
+        3777,
+        1227
+      ],
+      "methods": {
+        "catalog": {
+          "solved": 17,
+          "error": 99,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1,
+            15,
+            240,
+            3840
+          ],
+          "trainingError": 21.333333333333332
+        },
+        "random": {
+          "solved": 17,
+          "error": 99,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1,
+            15,
+            240,
+            3840
+          ],
+          "trainingError": 22
+        },
+        "evolution": {
+          "solved": 4,
+          "error": 89,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1,
+            15,
+            240
+          ],
+          "trainingError": 20
+        },
+        "adaptive": {
+          "solved": 4,
+          "error": 74,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -1,
+            15,
+            240
+          ],
+          "trainingError": 20
+        }
+      },
+      "mutationLearning": [
+        {
+          "attempts": 7,
+          "improved": 0
+        },
+        {
+          "attempts": 7,
+          "improved": 0
+        },
+        {
+          "attempts": 9,
+          "improved": 1
+        },
+        {
+          "attempts": 7,
+          "improved": 0
+        }
+      ],
+      "trainingTrace": {
+        "fixed": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 29,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 80,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 56,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 117423,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 7,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 117423,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 8,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 3,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 117423,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 9,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 78,
+            "evaluations": 768,
+            "seed": 117423,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 10,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 25,
+            "evaluations": 768,
+            "seed": 117423,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 11,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 50,
+            "evaluations": 768,
+            "seed": 117423,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 12,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 125614,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 13,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 125614,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 14,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 3,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 125614,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 15,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 78,
+            "evaluations": 768,
+            "seed": 125614,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 16,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 21,
+            "evaluations": 768,
+            "seed": 125614,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 46,
+            "evaluations": 768,
+            "seed": 125614,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 18,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 29,
+            "evaluations": 768,
+            "seed": 133805,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 19,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 133805,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 20,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 6,
+            "error": 14,
+            "evaluations": 768,
+            "seed": 133805,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 21,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 69,
+            "evaluations": 768,
+            "seed": 133805,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 22,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 21,
+            "evaluations": 768,
+            "seed": 133805,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 23,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 47,
+            "evaluations": 768,
+            "seed": 133805,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 24,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 29,
+            "evaluations": 768,
+            "seed": 141996,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 25,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 141996,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 26,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 3,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 141996,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 27,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 67,
+            "evaluations": 768,
+            "seed": 141996,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 28,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 141996,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 29,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 44,
+            "evaluations": 768,
+            "seed": 141996,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 30,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 150187,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 31,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 150187,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 32,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 3,
+            "error": 25,
+            "evaluations": 768,
+            "seed": 150187,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 33,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 83,
+            "evaluations": 768,
+            "seed": 150187,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 34,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 1,
+            "error": 24,
+            "evaluations": 768,
+            "seed": 150187,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 35,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 54,
+            "evaluations": 768,
+            "seed": 150187,
+            "parent": null,
+            "mutation": null
+          }
+        ],
+        "random": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 29,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 80,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 56,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1,
+              2101,
+              2112,
+              2655,
+              2715,
+              2917,
+              3777
+            ],
+            "solved": 0,
+            "error": 43,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 7,
+            "g": [
+              -1,
+              455,
+              1049,
+              1118,
+              2263,
+              2754,
+              3238
+            ],
+            "solved": 0,
+            "error": 44,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 8,
+            "g": [
+              -1,
+              676,
+              732,
+              874,
+              957,
+              1218,
+              2166,
+              3590
+            ],
+            "solved": 0,
+            "error": 46,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 9,
+            "g": [
+              -1,
+              2761,
+              3538,
+              3793,
+              4030
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 10,
+            "g": [
+              -1,
+              704,
+              2190,
+              3957
+            ],
+            "solved": 0,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 11,
+            "g": [
+              -1,
+              790,
+              1109,
+              1139,
+              1623,
+              1631,
+              1792,
+              2052
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 12,
+            "g": [
+              -1,
+              265,
+              2766,
+              3641,
+              4005
+            ],
+            "solved": 0,
+            "error": 42,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 13,
+            "g": [
+              -1,
+              2885
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 14,
+            "g": [
+              -1,
+              360,
+              840,
+              891,
+              975,
+              1919
+            ],
+            "solved": 0,
+            "error": 42,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 15,
+            "g": [
+              -1,
+              90,
+              1149
+            ],
+            "solved": 0,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 16,
+            "g": [
+              -1,
+              1203,
+              1567,
+              3334,
+              3639
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              2327,
+              2525,
+              2541,
+              3455
+            ],
+            "solved": 1,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 18,
+            "g": [
+              -1,
+              217,
+              1470,
+              1648,
+              1675,
+              2321,
+              3419,
+              3848
+            ],
+            "solved": 1,
+            "error": 30,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 19,
+            "g": [
+              -1,
+              367
+            ],
+            "solved": 0,
+            "error": 30,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 20,
+            "g": [
+              -1,
+              1941,
+              2696
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 21,
+            "g": [
+              -1,
+              3816
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 22,
+            "g": [
+              -1,
+              2711
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 23,
+            "g": [
+              -1,
+              1446,
+              2051,
+              2565
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 24,
+            "g": [
+              -1,
+              583,
+              1233,
+              1524
+            ],
+            "solved": 1,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 25,
+            "g": [
+              -1,
+              753,
+              758,
+              1043,
+              1617,
+              2312,
+              2339,
+              3006
+            ],
+            "solved": 1,
+            "error": 43,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 26,
+            "g": [
+              -1,
+              1702
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 27,
+            "g": [
+              -1,
+              1052,
+              1973,
+              3733,
+              3811
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 28,
+            "g": [
+              -1,
+              1619,
+              1842,
+              2284
+            ],
+            "solved": 0,
+            "error": 42,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 29,
+            "g": [
+              -1,
+              340,
+              509,
+              772,
+              775,
+              3930,
+              4088
+            ],
+            "solved": 0,
+            "error": 42,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 30,
+            "g": [
+              -1,
+              3,
+              1356,
+              1667,
+              1778,
+              2425
+            ],
+            "solved": 0,
+            "error": 45,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 31,
+            "g": [
+              -1,
+              1254,
+              3955
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 32,
+            "g": [
+              -1,
+              1229,
+              1501,
+              1908,
+              2147,
+              3675
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 33,
+            "g": [
+              -1,
+              621,
+              3646
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 34,
+            "g": [
+              -1,
+              1715,
+              1847,
+              2438,
+              2757,
+              2904,
+              4048
+            ],
+            "solved": 0,
+            "error": 43,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 35,
+            "g": [
+              -1,
+              38,
+              613,
+              685,
+              894,
+              1694,
+              2622,
+              3449
+            ],
+            "solved": 0,
+            "error": 45,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          }
+        ],
+        "evolution": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 29,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 80,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 56,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1,
+              32
+            ],
+            "solved": 0,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 0
+          },
+          {
+            "id": 7,
+            "g": [
+              -2,
+              -1,
+              3835
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 1
+          },
+          {
+            "id": 8,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 2
+          },
+          {
+            "id": 9,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 3
+          },
+          {
+            "id": 10,
+            "g": [
+              1
+            ],
+            "solved": 0,
+            "error": 98,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 0,
+            "mutation": 0
+          },
+          {
+            "id": 11,
+            "g": [
+              -2,
+              -1,
+              1978
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 9,
+            "mutation": 1
+          },
+          {
+            "id": 12,
+            "g": [
+              -1,
+              15,
+              240
+            ],
+            "solved": 2,
+            "error": 20,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 2,
+            "mutation": 2
+          },
+          {
+            "id": 13,
+            "g": [
+              -2,
+              -1,
+              15
+            ],
+            "solved": 0,
+            "error": 28,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 3
+          },
+          {
+            "id": 14,
+            "g": [
+              -1,
+              240
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 12,
+            "mutation": 2
+          },
+          {
+            "id": 15,
+            "g": [
+              15,
+              240
+            ],
+            "solved": 0,
+            "error": 86,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 12,
+            "mutation": 2
+          },
+          {
+            "id": 16,
+            "g": [
+              -1,
+              16
+            ],
+            "solved": 0,
+            "error": 41,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 9,
+            "mutation": 0
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              15,
+              240,
+              4005
+            ],
+            "solved": 3,
+            "error": 24,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 12,
+            "mutation": 1
+          },
+          {
+            "id": 18,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 3
+          },
+          {
+            "id": 19,
+            "g": [
+              -1,
+              15
+            ],
+            "solved": 0,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 12,
+            "mutation": 2
+          },
+          {
+            "id": 20,
+            "g": [
+              -1,
+              256
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 9,
+            "mutation": 0
+          },
+          {
+            "id": 21,
+            "g": [
+              -1,
+              15,
+              240,
+              3334,
+              3840
+            ],
+            "solved": 2,
+            "error": 31,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 2,
+            "mutation": 1
+          },
+          {
+            "id": 22,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 3
+          },
+          {
+            "id": 23,
+            "g": [
+              15,
+              240
+            ],
+            "solved": 0,
+            "error": 86,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 12,
+            "mutation": 2
+          },
+          {
+            "id": 24,
+            "g": [
+              15,
+              128,
+              240
+            ],
+            "solved": 0,
+            "error": 82,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 12,
+            "mutation": 0
+          },
+          {
+            "id": 25,
+            "g": [
+              -1,
+              15,
+              232,
+              240,
+              3840
+            ],
+            "solved": 3,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 2,
+            "mutation": 1
+          },
+          {
+            "id": 26,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 3
+          },
+          {
+            "id": 27,
+            "g": [
+              -1,
+              240
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 12,
+            "mutation": 2
+          },
+          {
+            "id": 28,
+            "g": [
+              -1,
+              15,
+              240,
+              3584
+            ],
+            "solved": 1,
+            "error": 29,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 2,
+            "mutation": 0
+          },
+          {
+            "id": 29,
+            "g": [
+              -2,
+              -1,
+              583
+            ],
+            "solved": 1,
+            "error": 31,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 4,
+            "mutation": 1
+          },
+          {
+            "id": 30,
+            "g": [
+              -1,
+              15,
+              232,
+              240,
+              255,
+              3840
+            ],
+            "solved": 2,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 25,
+            "mutation": 3
+          },
+          {
+            "id": 31,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 80,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 2,
+            "mutation": 2
+          },
+          {
+            "id": 32,
+            "g": [
+              -1,
+              15,
+              232,
+              240,
+              3328
+            ],
+            "solved": 2,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 25,
+            "mutation": 0
+          },
+          {
+            "id": 33,
+            "g": [
+              -1,
+              15,
+              232,
+              240,
+              1052,
+              3840
+            ],
+            "solved": 2,
+            "error": 31,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 25,
+            "mutation": 1
+          },
+          {
+            "id": 34,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 4,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 2,
+            "mutation": 3
+          },
+          {
+            "id": 35,
+            "g": [
+              -1,
+              15,
+              3840
+            ],
+            "solved": 0,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109232,
+            "parent": 34,
+            "mutation": 2
+          }
+        ]
+      }
+    },
+    {
+      "family": 2,
+      "trainingTargets": [
+        213,
+        1879,
+        2868,
+        288,
+        1041,
+        335,
+        2196,
+        3926,
+        3101,
+        520,
+        237,
+        1233
+      ],
+      "holdoutTargets": [
+        2076,
+        463,
+        495,
+        832,
+        2014,
+        3203,
+        3029,
+        1955,
+        155,
+        4053,
+        2205,
+        3246,
+        920,
+        3859,
+        467,
+        700,
+        1594,
+        1799,
+        1444,
+        1963,
+        2117,
+        2335,
+        4008,
+        546,
+        1416,
+        456,
+        1900,
+        3550,
+        3983,
+        3905,
+        393,
+        804,
+        1985,
+        2191,
+        416,
+        3575,
+        2067,
+        1854,
+        2326,
+        2471,
+        2389,
+        892,
+        1185,
+        996,
+        2201,
+        2122,
+        3639,
+        598
+      ],
+      "methods": {
+        "catalog": {
+          "solved": 3,
+          "error": 105,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -2,
+            -1
+          ],
+          "trainingError": 25.5
+        },
+        "random": {
+          "solved": 3,
+          "error": 105,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -2,
+            -1
+          ],
+          "trainingError": 27
+        },
+        "evolution": {
+          "solved": 2,
+          "error": 114,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -2,
+            -1,
+            4002
+          ],
+          "trainingError": 26
+        },
+        "adaptive": {
+          "solved": 1,
+          "error": 122,
+          "evaluations": 3072,
+          "trainingEvaluations": 27648,
+          "genome": [
+            -2,
+            -1,
+            4002
+          ],
+          "trainingError": 26
+        }
+      },
+      "mutationLearning": [
+        {
+          "attempts": 7,
+          "improved": 0
+        },
+        {
+          "attempts": 10,
+          "improved": 2
+        },
+        {
+          "attempts": 7,
+          "improved": 0
+        },
+        {
+          "attempts": 6,
+          "improved": 0
+        }
+      ],
+      "trainingTrace": {
+        "fixed": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 47,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 68,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 43,
+            "evaluations": 768,
+            "seed": 117424,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 7,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 117424,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 8,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 117424,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 9,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 66,
+            "evaluations": 768,
+            "seed": 117424,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 10,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 30,
+            "evaluations": 768,
+            "seed": 117424,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 11,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 117424,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 12,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 125615,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 13,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 125615,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 14,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 44,
+            "evaluations": 768,
+            "seed": 125615,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 15,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 70,
+            "evaluations": 768,
+            "seed": 125615,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 16,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 1,
+            "error": 22,
+            "evaluations": 768,
+            "seed": 125615,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 49,
+            "evaluations": 768,
+            "seed": 125615,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 18,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 133806,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 19,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 133806,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 20,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 41,
+            "evaluations": 768,
+            "seed": 133806,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 21,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 74,
+            "evaluations": 768,
+            "seed": 133806,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 22,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 133806,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 23,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 133806,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 24,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 141997,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 25,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 141997,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 26,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 141997,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 27,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 70,
+            "evaluations": 768,
+            "seed": 141997,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 28,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 23,
+            "evaluations": 768,
+            "seed": 141997,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 29,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 47,
+            "evaluations": 768,
+            "seed": 141997,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 30,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 150188,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 31,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 150188,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 32,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 150188,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 33,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 64,
+            "evaluations": 768,
+            "seed": 150188,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 34,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 25,
+            "evaluations": 768,
+            "seed": 150188,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 35,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 150188,
+            "parent": null,
+            "mutation": null
+          }
+        ],
+        "random": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 47,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 68,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -1,
+              333,
+              729,
+              1602,
+              2744,
+              3485
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 7,
+            "g": [
+              -1,
+              330,
+              2795,
+              3389,
+              3676,
+              4051
+            ],
+            "solved": 1,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 8,
+            "g": [
+              -1,
+              2016,
+              2130,
+              2199,
+              3752,
+              3844,
+              4084
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 9,
+            "g": [
+              -1,
+              2815,
+              3502
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 10,
+            "g": [
+              -1,
+              22,
+              84,
+              1344,
+              2206
+            ],
+            "solved": 0,
+            "error": 45,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 11,
+            "g": [
+              -1,
+              632,
+              1426,
+              2068,
+              2932
+            ],
+            "solved": 0,
+            "error": 43,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 12,
+            "g": [
+              -1,
+              649,
+              1157,
+              3551,
+              3626
+            ],
+            "solved": 0,
+            "error": 31,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 13,
+            "g": [
+              -1,
+              139,
+              401,
+              873,
+              2053,
+              3279
+            ],
+            "solved": 0,
+            "error": 41,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 14,
+            "g": [
+              -1,
+              152,
+              2049,
+              2059,
+              2799
+            ],
+            "solved": 0,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 15,
+            "g": [
+              -1,
+              280,
+              1233,
+              1604,
+              2881,
+              3674
+            ],
+            "solved": 1,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 16,
+            "g": [
+              -1,
+              96,
+              1081,
+              1647,
+              2558,
+              3293
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 17,
+            "g": [
+              -1,
+              718,
+              989,
+              1013,
+              1580,
+              2261,
+              2479,
+              3412
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 18,
+            "g": [
+              -1,
+              445,
+              1136,
+              1469,
+              1679,
+              2299
+            ],
+            "solved": 0,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 19,
+            "g": [
+              -1,
+              415,
+              2171,
+              3696
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 20,
+            "g": [
+              -1,
+              502,
+              1484,
+              2022,
+              2070,
+              2715,
+              2770,
+              3801
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 21,
+            "g": [
+              -1,
+              20,
+              1167,
+              1807,
+              3920
+            ],
+            "solved": 0,
+            "error": 42,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 22,
+            "g": [
+              -1,
+              1580
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 23,
+            "g": [
+              -1,
+              774,
+              1517,
+              2490,
+              2993,
+              3405,
+              3667
+            ],
+            "solved": 0,
+            "error": 44,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 24,
+            "g": [
+              -1,
+              114
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 25,
+            "g": [
+              -1,
+              474,
+              499,
+              602,
+              814,
+              2581,
+              2843
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 26,
+            "g": [
+              -1,
+              140,
+              2655
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 27,
+            "g": [
+              -1,
+              3562
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 28,
+            "g": [
+              -1,
+              3680
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 29,
+            "g": [
+              -1,
+              732,
+              1403,
+              1828,
+              3812
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 30,
+            "g": [
+              -1,
+              42,
+              738,
+              888,
+              1670,
+              2266
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 31,
+            "g": [
+              -1,
+              457,
+              2144,
+              2151,
+              3324
+            ],
+            "solved": 0,
+            "error": 37,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 32,
+            "g": [
+              -1,
+              208,
+              363,
+              696,
+              954,
+              1610,
+              1961
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 33,
+            "g": [
+              -1,
+              184,
+              961,
+              1104,
+              2311,
+              2848,
+              3766
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 34,
+            "g": [
+              -1,
+              30,
+              2409,
+              3172,
+              3516
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 35,
+            "g": [
+              -1,
+              1210,
+              1793,
+              4015
+            ],
+            "solved": 1,
+            "error": 34,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          }
+        ],
+        "evolution": [
+          {
+            "id": 0,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 1,
+            "g": [
+              -2
+            ],
+            "solved": 0,
+            "error": 35,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 2,
+            "g": [
+              -1,
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 47,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 3,
+            "g": [
+              15,
+              240,
+              3840
+            ],
+            "solved": 0,
+            "error": 68,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 4,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 5,
+            "g": [
+              -1,
+              3,
+              12,
+              48,
+              192,
+              768,
+              3072
+            ],
+            "solved": 0,
+            "error": 40,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": null,
+            "mutation": null
+          },
+          {
+            "id": 6,
+            "g": [
+              -2,
+              4
+            ],
+            "solved": 0,
+            "error": 38,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 4,
+            "mutation": 0
+          },
+          {
+            "id": 7,
+            "g": [
+              -2,
+              -1,
+              4051
+            ],
+            "solved": 1,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 4,
+            "mutation": 1
+          },
+          {
+            "id": 8,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 7,
+            "mutation": 2
+          },
+          {
+            "id": 9,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 8,
+            "mutation": 3
+          },
+          {
+            "id": 10,
+            "g": [
+              -1,
+              2
+            ],
+            "solved": 0,
+            "error": 39,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 8,
+            "mutation": 0
+          },
+          {
+            "id": 11,
+            "g": [
+              -2,
+              -1,
+              1446
+            ],
+            "solved": 1,
+            "error": 31,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 9,
+            "mutation": 1
+          },
+          {
+            "id": 12,
+            "g": [
+              -1
+            ],
+            "solved": 0,
+            "error": 36,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 9,
+            "mutation": 2
+          },
+          {
+            "id": 13,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 9,
+            "mutation": 3
+          },
+          {
+            "id": 14,
+            "g": [
+              -2,
+              16
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 9,
+            "mutation": 0
+          },
+          {
+            "id": 15,
+            "g": [
+              -2,
+              -1,
+              4002
+            ],
+            "solved": 1,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 9,
+            "mutation": 1
+          },
+          {
+            "id": 16,
+            "g": [
+              -2,
+              -1,
+              3279,
+              4002
+            ],
+            "solved": 0,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 15,
+            "mutation": 1
+          },
+          {
+            "id": 17,
+            "g": [
+              -2,
+              -1
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 7,
+            "mutation": 2
+          },
+          {
+            "id": 18,
+            "g": [
+              -2,
+              -1,
+              4051
+            ],
+            "solved": 1,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 7,
+            "mutation": 3
+          },
+          {
+            "id": 19,
+            "g": [
+              -2,
+              -1,
+              1604,
+              4051
+            ],
+            "solved": 0,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 18,
+            "mutation": 1
+          },
+          {
+            "id": 20,
+            "g": [
+              -2,
+              -1,
+              3279,
+              3293,
+              4002
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 16,
+            "mutation": 1
+          },
+          {
+            "id": 21,
+            "g": [
+              -2,
+              -1,
+              3279,
+              4006
+            ],
+            "solved": 0,
+            "error": 27,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 16,
+            "mutation": 0
+          },
+          {
+            "id": 22,
+            "g": [
+              -2,
+              -1,
+              3279
+            ],
+            "solved": 1,
+            "error": 30,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 16,
+            "mutation": 2
+          },
+          {
+            "id": 23,
+            "g": [
+              -2,
+              -1,
+              4002,
+              4051
+            ],
+            "solved": 0,
+            "error": 30,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 15,
+            "mutation": 3
+          },
+          {
+            "id": 24,
+            "g": [
+              -2,
+              -1,
+              445,
+              4051
+            ],
+            "solved": 0,
+            "error": 30,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 7,
+            "mutation": 1
+          },
+          {
+            "id": 25,
+            "g": [
+              -2,
+              128,
+              4051
+            ],
+            "solved": 0,
+            "error": 42,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 7,
+            "mutation": 0
+          },
+          {
+            "id": 26,
+            "g": [
+              -2,
+              -1,
+              1604
+            ],
+            "solved": 0,
+            "error": 32,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 19,
+            "mutation": 2
+          },
+          {
+            "id": 27,
+            "g": [
+              -2,
+              -1,
+              3279,
+              4002
+            ],
+            "solved": 0,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 16,
+            "mutation": 3
+          },
+          {
+            "id": 28,
+            "g": [
+              -2,
+              -1,
+              3279,
+              3931,
+              4002
+            ],
+            "solved": 0,
+            "error": 29,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 27,
+            "mutation": 1
+          },
+          {
+            "id": 29,
+            "g": [
+              -2,
+              -1,
+              20,
+              4002
+            ],
+            "solved": 0,
+            "error": 31,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 15,
+            "mutation": 1
+          },
+          {
+            "id": 30,
+            "g": [
+              -1,
+              32,
+              4002
+            ],
+            "solved": 0,
+            "error": 43,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 15,
+            "mutation": 0
+          },
+          {
+            "id": 31,
+            "g": [
+              -1,
+              1604,
+              4051
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 19,
+            "mutation": 2
+          },
+          {
+            "id": 32,
+            "g": [
+              -2,
+              -1,
+              3279,
+              4002
+            ],
+            "solved": 0,
+            "error": 26,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 27,
+            "mutation": 3
+          },
+          {
+            "id": 33,
+            "g": [
+              -2,
+              -1,
+              602,
+              1604,
+              4051
+            ],
+            "solved": 0,
+            "error": 33,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 19,
+            "mutation": 1
+          },
+          {
+            "id": 34,
+            "g": [
+              -2,
+              -1,
+              1600,
+              4051
+            ],
+            "solved": 0,
+            "error": 28,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 19,
+            "mutation": 0
+          },
+          {
+            "id": 35,
+            "g": [
+              -2,
+              -1,
+              3279
+            ],
+            "solved": 1,
+            "error": 30,
+            "evaluations": 768,
+            "seed": 109233,
+            "parent": 27,
+            "mutation": 2
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "catalog": {
+      "solved": 63,
+      "error": 209,
+      "evaluations": 9216,
+      "trainingEvaluations": 82944
+    },
+    "random": {
+      "solved": 63,
+      "error": 209,
+      "evaluations": 9216,
+      "trainingEvaluations": 82944
+    },
+    "evolution": {
+      "solved": 49,
+      "error": 208,
+      "evaluations": 9216,
+      "trainingEvaluations": 82944
+    },
+    "adaptive": {
+      "solved": 48,
+      "error": 201,
+      "evaluations": 9216,
+      "trainingEvaluations": 82944
+    }
+  }
+}
