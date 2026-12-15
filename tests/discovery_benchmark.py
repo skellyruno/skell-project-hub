@@ -1,8 +1,8 @@
 """Controlled synthetic optimization comparison, not product benchmarking.
 
 Three actual search operators solve 12-bit optimization objectives with the
-same number of objective evaluations. Training/target tasks use disjoint
-seed ranges; methods and budgets are fixed. The fixed benchmark is not
+same number of objective evaluations. Training/target tasks use distinct
+objective identities. Trial budget selected in a training-only pilot. The fixed benchmark is not
 evidence of unseen real engineering problems or universal superiority.
 """
 import hashlib
@@ -15,11 +15,19 @@ from desktop.discovery_intelligence import allocate_discovery
 def ident(x):return hashlib.sha256(str(x).encode()).hexdigest()
 ARMS={ident("uniform"):"uniform",ident("coordinate"):"coordinate",ident("block"):"block"}
 ORDER=sorted(ARMS)
-PER_INPUT=32
+PER_INPUT=64
 COST=PER_INPUT*4
 TRIALS=12
+# Injective workload construction. Different RNG seeds alone are not enough:
+# the original benchmark could generate identical 12-bit targets.
+TARGETS=list(range(4096))
+random.Random(91731).shuffle(TARGETS)
+INITIAL_TARGETS={random.Random(i).randrange(4096) for i in list(range(64))+list(range(10000,10096))}
+FRESH=[i for i in range(1000,4096) if TARGETS[i] not in INITIAL_TARGETS][:96]
+assert len(FRESH)==96 and len(set(TARGETS))==4096
+assert not set(TARGETS[i] for i in range(64)).intersection(TARGETS[i] for i in FRESH)
 def task(seed,kind):
-    target=random.Random(seed).randrange(4096)
+    target=TARGETS[seed]
     def score(x):
         mask=x^target
         if kind=="smooth":return mask.bit_count()
@@ -41,11 +49,13 @@ def run_trial(arm,seed,task_seeds,kind):
     return all(v==0 for v in [search(arm,seed+i,task(t,kind)) for i,t in enumerate(task_seeds)])
 def context(kind):
     return {"baseline":"a"*40,"environment":ident(("synthetic",kind)),"metric":"objective_error","unit":"count","limit":0,"budget":COST}
-def hashes(seeds,kind):return [ident((kind,s)) for s in seeds]
+def hashes(seeds,kind):return [ident((kind,TARGETS[s])) for s in seeds]
 def bench():
     report={"schema":"skell-discovery-synthetic-v1","objective_evaluations_per_trial":COST,
             "target_trials_per_method_per_group":TRIALS,"training_groups_per_strategy":16,
-            "target_groups_per_objective":24,"results":{},"release_authorized":False}
+            "target_groups_per_objective":24,"training_evaluations_per_objective":16*len(ORDER)*COST,
+            "training_target_objectives_disjoint":True,"target_objectives_disjoint_from_initial_benchmark":True,
+            "budget_selected_on_training_only":True,"results":{},"release_authorized":False}
     for kind in ("smooth","deceptive"):
         hist=[];ctx=context(kind)
         for arm in ORDER:
@@ -57,7 +67,7 @@ def bench():
         counts={a:sum(r["supported"] for r in hist if r["strategy"]==a) for a in ORDER}
         best=min(ORDER,key=lambda a:(-counts[a],a))
         for g in range(24):
-            ts=list(range(10000+4*g,10004+4*g))
+            ts=FRESH[4*g:4*g+4]
             req={"schema":"skell-discovery-request-v1","context":ctx,"strategies":ORDER,"target_inputs":hashes(ts,kind),
                  "total_budget":TRIALS*COST,"seed":5000+g}
             allocation=allocate_discovery(req,hist)
