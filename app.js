@@ -165,7 +165,7 @@ function reviewReceipt(p){
  if(!r||r.status!=='unsigned_review_only'||!/^[a-f0-9]{64}$/.test(r.digest||'')||r.filename!=='skell-release-review-'+r.digest+'.json')return '';
  const rp=repoParts(p.repoUrl), current=!!rp&&r.repository===rp.owner+'/'+rp.repo&&r.commit===p.lastCommit&&controlEvidence(p).candidate&&String(p.ci?.runUrl||'').replace(/\/$/,'').endsWith('/actions/runs/'+r.run);
  const status=r.authorityStatus;
- const label=status&&['published','disabled','withdrawn'].includes(status.state)?'Last imported authority snapshot: '+status.state+' · '+dateFmt(new Date(status.issued_at*1000).toISOString()):'Independent verification and owner approval outstanding.';
+ const label=status&&['published','disabled','withdrawn'].includes(status.state)?'Last imported authority snapshot: '+status.state+' · '+dateFmt(status.issued_at*1000):'Independent verification and owner approval outstanding.';
  return '<p class="control-review-receipt"><strong>'+ (current?'Unsigned review exported':'Previous review — refresh required')+'</strong><br>Version '+e(r.version||'unknown')+' · '+e(r.digest.slice(0,12))+'…<br>'+e(label)+'</p><button class="btn btn-sm btn-quiet" data-action="release-status-import" data-pid="'+e(p.id)+'">Import signed status</button>';
 }
 function renderControl(){

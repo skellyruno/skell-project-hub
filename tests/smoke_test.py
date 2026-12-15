@@ -78,8 +78,19 @@ with sync_playwright() as pl:
     page.locator('.control-review-receipt').first.wait_for()
     assert page.evaluate('window.__reviewRequest.artifact')==456
     assert page.evaluate('data.projects[0].releaseReview.status')=='unsigned_review_only'
+    page.evaluate('''() => {
+      window.__statusState='withdrawn';
+      window.pywebview.api.release_status_import=async digest=>({ok:true,review_digest:digest,state:window.__statusState,reason:'security',issued_at:Math.floor(Date.now()/1000),decision:'d'.repeat(64),manifest_sha256:'e'.repeat(64)});
+    }''')
+    page.locator('[data-action=release-status-import]').first.click()
+    page.wait_for_function("data.projects[0].releaseReview.authorityStatus?.state==='withdrawn'")
+    page.evaluate("window.__statusState='published'")
+    page.locator('[data-action=release-status-import]').first.click()
+    page.wait_for_function("document.getElementById('toast').textContent.includes('conflicting status rejected')")
+    assert page.evaluate("data.projects[0].releaseReview.authorityStatus.state")== 'withdrawn'
     page.locator('.control-review-receipt').first.scroll_into_view_if_needed()
     page.screenshot(path=str(captures/'commercial-review-receipt.png'))
+    page.screenshot(path=str(captures/'commercial-withdrawn-status.png'))
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     page.locator('.control-review-receipt').first.scroll_into_view_if_needed()
