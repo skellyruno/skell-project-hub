@@ -1,5 +1,6 @@
 import concurrent.futures
 import copy
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -58,6 +59,17 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaises(ReviewError):check_regression(spec,observations,"f"*64)
     def test_tampered_result_rejected(self):
         r=self.db.complete(self.db.register(self.plan)["id"],self.measurements())
-        with sqlite3.connect(self.path) as db:
-            db.execute("UPDATE engineering_results SET result=? WHERE id=?",(b'{}',r["id"]))
+        with closing(sqlite3.connect(self.path)) as db:
+            with db:
+                db.execute("UPDATE engineering_results SET result=? WHERE id=?",(b'{}',r["id"]))
         with self.assertRaises(ReviewError):self.db.inspect(r["id"])
+
+    def test_no_open_database_handle_after_operations(self):
+        p=self.db.register(self.plan)
+        self.db.complete(p["id"],self.measurements())
+        self.db.inspect(p["id"])
+        renamed=self.path.with_suffix(".renamed")
+        # Windows refuses this rename if any ledger connection is leaked.
+        self.path.rename(renamed)
+        renamed.rename(self.path)
+        self.assertEqual(self.db.inspect(p["id"])["state"],"completed")
