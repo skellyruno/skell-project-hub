@@ -31,6 +31,23 @@ with sync_playwright() as pl:
     page.set_content(HTML,wait_until='domcontentloaded')
     assert page.locator('h1').first.inner_text()=='Overview'
     assert page.locator('.automation-strip').count()==1
+    page.locator('button[data-nav="control"]').click()
+    assert page.locator('h1').first.inner_text()=='Control Center'
+    assert page.locator('.control-role').count()==5
+    assert page.locator('#nav [aria-current="page"]').get_attribute('data-nav')=='control'
+    assert page.locator('.control-project').count()==page.evaluate('data.projects.length')
+    assert page.evaluate('data.projects.every(p=>!controlEvidence(p).candidate)')
+    # Synthetic evidence exercises every strict gate, without altering the saved workspace.
+    result=page.evaluate('''() => {const sha='a'.repeat(40),now=Date.now();const p={lastCommit:sha,ci:{source:'github',status:'passed',runSha:sha,checkedAt:new Date(now).toISOString()},validation:{status:'passed',details:'Tested '+sha},checklists:Object.fromEntries(CATEGORIES.map(c=>[c,[{done:true,evidence:'recorded QA'}]]))};const good=controlEvidence(p,now).candidate;p.ci.source='manual';const manual=controlEvidence(p,now).candidate;p.ci.source='github';p.ci.checkedAt=new Date(now-86400001).toISOString();const old=controlEvidence(p,now).candidate;p.ci.checkedAt=new Date(now).toISOString();p.validation.details='No commit';const wrongHost=controlEvidence(p,now).candidate;p.validation.details=sha;p.checklists[CATEGORIES[0]]=[];const missing=controlEvidence(p,now).candidate;return {good,manual,old,wrongHost,missing};}''')
+    assert result=={'good':True,'manual':False,'old':False,'wrongHost':False,'missing':False},result
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+    page.locator('button[data-nav="control"]').click()
+    captures=ROOT/'artifacts'/'ui';captures.mkdir(parents=True,exist_ok=True)
+    page.screenshot(path=str(captures/'control-mobile.png'))
+    page.set_viewport_size({'width':1440,'height':960})
+    page.screenshot(path=str(captures/'control-desktop.png'))
+    page.locator('button[data-nav="overview"]').click()
     page.locator('button[data-nav="settings"]').last.click()
     assert page.locator('h1').first.inner_text()=='Data & settings'
     assert page.locator('[data-auto-setting="enabled"]').is_checked()
