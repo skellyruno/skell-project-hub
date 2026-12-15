@@ -44,9 +44,15 @@ with sync_playwright() as pl:
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     page.locator('#nav button[data-nav="control"]').click()
     captures=ROOT/'artifacts'/'ui';captures.mkdir(parents=True,exist_ok=True)
+    assert page.locator('.control-stats').evaluate('(el)=>getComputedStyle(el).gridTemplateColumns.split(" ").length')==2
     page.screenshot(path=str(captures/'control-mobile.png'))
+    page.locator('.control-queue').scroll_into_view_if_needed()
+    page.screenshot(path=str(captures/'control-mobile-triage.png'))
+    page.evaluate('window.scrollTo(0,0)')
     page.set_viewport_size({'width':1440,'height':960})
     page.screenshot(path=str(captures/'control-desktop.png'))
+    page.locator('.control-roles').scroll_into_view_if_needed()
+    page.screenshot(path=str(captures/'control-desktop-roles.png'))
     page.locator('button[data-nav="overview"]').click()
     page.locator('button[data-nav="settings"]').last.click()
     assert page.locator('h1').first.inner_text()=='Data & settings'
