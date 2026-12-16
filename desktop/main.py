@@ -22,6 +22,7 @@ try:
     from .performance import measure
     from .release_review import export_review,validate
     from .release_status import verify_status,configured_key
+    from .commerce_review import read_report
 except ImportError:
     from storage import WorkspaceStore, storage_root
     from world import discover
@@ -31,6 +32,7 @@ except ImportError:
     from performance import measure
     from release_review import export_review,validate
     from release_status import verify_status,configured_key
+    from commerce_review import read_report
 
 APP_VERSION = "2.3.0"
 APP_ID = "uno.skellyr.projecthub"
@@ -82,6 +84,17 @@ class Bridge:
             return verify_status(Path(selection[0]),review_digest,key)
         except Exception:
             return {"ok":False,"error":"Status signature, identity, freshness or selected files could not be verified"}
+
+    def commerce_review_import(self) -> dict:
+        # Native selection, no JS-supplied paths or private DB access.
+        try:
+            import webview
+            selection=webview.windows[0].create_file_dialog(webview.OPEN_DIALOG,allow_multiple=False,file_types=("Commerce report (*.json)",))
+            if not selection:
+                return {"ok":False,"error":"Report selection cancelled"}
+            return {"ok":True,"report":read_report(Path(selection[0]))}
+        except Exception:
+            return {"ok":False,"error":"Private commerce report could not be validated"}
 
     def builder_status(self) -> dict:
         return self.builder.status()

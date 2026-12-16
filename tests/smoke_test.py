@@ -37,6 +37,16 @@ with sync_playwright() as pl:
     page.locator('#nav button[data-nav="control"]').click()
     assert page.locator('h1').first.inner_text()=='Control Center'
     assert page.locator('.control-role').count()==5
+    page.evaluate("""() => {window.pywebview={api:{commerce_review_import:async()=>({ok:true,report:{schema:'skell-project-commerce-review-v1',source:'unsigned_local_report',age_seconds:10,fresh:true,status:'review',missing_tables:[],findings:{inbox_review:2},metrics:{customers:10,paid_orders:6,refunded_orders:1,pending_orders:3,active_devices:8,captured_net_usd_cents:11400},release_authorized:false}})}}}""")
+    page.locator('[data-action=commerce-review-import]').click()
+    page.locator('#commerce-review-panel [role=status]').wait_for()
+    assert 'Review required' in page.locator('#commerce-review-panel').inner_text()
+    assert 'inbox review: 2' in page.locator('#commerce-review-panel').inner_text()
+    assert '$114.00' in page.locator('#commerce-review-panel').inner_text()
+    assert page.evaluate("!JSON.stringify(data).includes('captured_net_usd_cents')")
+    page.locator('[data-action=commerce-review-clear]').click()
+    assert page.locator('#commerce-review-panel [role=status]').count()==0
+    page.evaluate('delete window.pywebview')
     assert page.locator('#nav [aria-current="page"]').get_attribute('data-nav')=='control'
     assert page.locator('.control-project').count()==page.evaluate('data.projects.length')
     assert page.evaluate('data.projects.every(p=>!controlEvidence(p).candidate)')
