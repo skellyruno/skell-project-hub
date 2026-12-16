@@ -28,7 +28,18 @@ jobs:
       - name: Python syntax and tests
         run: |
           python -m compileall -q desktop tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Controlled discovery strategy comparison
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python tests/discovery_benchmark.py discovery-synthetic.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Skell-Discovery-Synthetic-Evidence
+          path: discovery-synthetic.json
+          if-no-files-found: error
+          retention-days: 30
       - name: JavaScript syntax
         run: |
           node --check seed.js
